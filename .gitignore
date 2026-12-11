@@ -1,0 +1,6 @@
+# rahasia — jangan di-commit
+.env
+
+# hasil generate
+*.xlsx
+*.log
