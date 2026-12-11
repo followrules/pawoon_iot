@@ -72,7 +72,7 @@ tms.iot_sim (bid 1)                      msg_center
 
 ```bash
 cd finder_sim_terminal
-./build.sh
+./build.sh                                             # -> ./all_sim_sn_finder (platform lokal)
 
 ./all_sim_sn_finder                                    # semua SIM bid 1, 12 bulan terakhir
 ./all_sim_sn_finder -from 2025-12 -to 2026-11
@@ -108,10 +108,24 @@ cp .env.example .env
 `.env` dibaca dari folder executable lalu folder kerja; environment shell
 selalu menang.
 
-## Build di server
+## Di server Linux (tanpa install Go)
+
+Binary jadi sudah disertakan, sama seperti `cimelnfc`:
 
 ```bash
-./build.sh
-# atau cross-compile:
-GOOS=linux GOARCH=amd64 go build -o all_sim_sn_finder-linux-amd64 .
+chmod +x all_sim_sn_finder-linux-*
+./all_sim_sn_finder-linux-amd64        # server Intel/AMD 64-bit
+./all_sim_sn_finder-linux-arm64        # server ARM (Graviton, Oracle A1)
+# atau: cp all_sim_sn_finder-linux-amd64 all_sim_sn_finder && ./all_sim_sn_finder
+```
+
+Cek arsitektur server dengan `uname -m` (`x86_64` → amd64, `aarch64` → arm64).
+
+## Build dari source
+
+```bash
+./build.sh                             # platform mesin saat ini
+# cross-compile manual:
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o all_sim_sn_finder-linux-amd64 .
+GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -o all_sim_sn_finder-linux-arm64 .
 ```
